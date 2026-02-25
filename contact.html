@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - World Cross Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo i { font-size: 28px; }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width: 100%; }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .nav-icons .fa-bars { display: none; }
+
+        .search-box {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .search-box.active { display: block; }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-top: 70px;
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 60%, rgba(240,147,251,0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.1) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .page-header h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.9;
+            position: relative;
+        }
+
+       
+
+        /* ── Contact Info Cards ── */
+        .contact-info-section {
+            padding: 90px 0;
+            background: var(--light-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 16px;
+            color: var(--dark-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 55px;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-info-card {
+            background: white;
+            padding: 44px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .ctn-link a{
+            display: flex;
+            color: red;
+            left: 10%;
+            font-size: 13px;
+            font-weight: 1000;
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 40px rgba(102,126,234,0.18);
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+
+        .contact-info-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .contact-info-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .contact-info-card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .contact-info-card a:hover { color: var(--secondary-color); }
+
+        /* ── Office Cards ── */
+        .offices-section {
+            padding: 90px 0;
+            background: var(--dark-color);
+        }
+
+        .offices-section .section-title { color: white; }
+        .offices-section .section-subtitle { color: #aaa; }
+
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .office-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(102,126,234,0.3);
+            border-radius: var(--border-radius);
+            padding: 40px 35px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .office-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .office-card:hover {
+            background: rgba(255,255,255,0.09);
+            border-color: rgba(102,126,234,0.6);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(102,126,234,0.2);
+        }
+
+        .office-card h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .office-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            background: rgba(240,147,251,0.12);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+        }
+
+        .office-contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .office-contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #ccc;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .office-contact-list li i {
+            color: var(--primary-color);
+            font-size: 16px;
+            margin-top: 3px;
+            flex-shrink: 0;
+            width: 18px;
+            text-align: center;
+        }
+
+        .office-contact-list a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+
+        .office-contact-list a:hover {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .office-directions-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .office-directions-link:hover { color: var(--accent-color); }
+        .office-directions-link:hover i { transform: translateX(4px); }
+        .office-directions-link i { transition: var(--transition); }
+
+        /* ── Full-bleed Image Feature ── */
+        .contact-visual-section {
+            position: relative;
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .contact-visual-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .contact-visual-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(102,126,234,0.82) 0%, rgba(118,75,162,0.78) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .contact-visual-overlay h2 {
+            font-size: 46px;
+            margin-bottom: 16px;
+        }
+
+        .contact-visual-overlay p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* ── Social / Support Strip ── */
+        .support-strip {
+            padding: 80px 0;
+            background: var(--light-color);
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .support-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: var(--transition);
+        }
+
+        .support-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 36px rgba(102,126,234,0.16);
+        }
+
+        .support-icon {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 18px;
+        }
+
+        .support-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .support-card p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .support-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .support-link:hover { color: var(--secondary-color); }
+
+        /* ── Photo Gallery Row ── */
+        .gallery-section {
+            padding: 0;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 260px;
+            gap: 4px;
+        }
+
+        .gallery-img {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-img:hover img { transform: scale(1.06); }
+
+        /* ── Map Visual ── */
+        .map-section {
+            padding: 80px 0;
+            background: var(--dark-color);
+        }
+
+        .map-section .section-title { color: white; }
+        .map-section .section-subtitle { color: #aaa; }
+
+        .world-map {
+            position: relative;
+            text-align: center;
+            padding: 60px 0 20px;
+        }
+
+        .world-map i {
+            font-size: 380px;
+            color: var(--primary-color);
+            opacity: 0.18;
+        }
+
+        .map-markers {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+        }
+
+        .marker {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.6); opacity: 0.5; }
+        }
+
+        /* ── FAQ ── */
+        .faq-section {
+            padding: 90px 0;
+            background: var(--light-color);
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 28px rgba(102,126,234,0.15);
+            transform: translateX(4px);
+        }
+
+        .faq-item h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .faq-item p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3, .footer-col h4 { margin-bottom: 20px; }
+
+        .footer-col p { line-height: 1.8; margin-bottom: 20px; }
+
+        .footer-col ul { list-style: none; }
+
+        .footer-col ul li { margin-bottom: 12px; }
+
+        .footer-col a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover { color: var(--primary-color); }
+
+        .social-icons { display: flex; gap: 15px; }
+
+        .social-icons a {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .contact-info-footer li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #ccc;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 30px 0;
+            }
+
+            .nav-menu.active { left: 0; }
+            .nav-icons .fa-bars { display: block; }
+
+            .contact-image-strip { grid-template-columns: 1fr; height: auto; }
+            .strip-img { height: 220px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .gallery-section { grid-template-columns: 1fr; grid-template-rows: auto; }
+            .gallery-img { height: 220px; }
+        }
+
+        @media (max-width: 600px) {
+            .page-header h1 { font-size: 34px; }
+            .section-title { font-size: 30px; }
+            .contact-image-strip { display: none; }
+            .contact-visual-overlay h2 { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-globe"></i>
+                <span>World Cross Market</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="partnership.html">Partnership</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search" id="searchIcon"></i>
+                <i class="fas fa-bars" id="menuToggle"></i>
+            </div>
+        </div>
+        <div class="search-box" id="searchBox">
+            <input type="text" placeholder="Search products...">
+            <i class="fas fa-times" id="searchClose"></i>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Get In Touch</h1>
+            <p>We'd love to hear from you — reach out anytime, anywhere</p>
+        </div>
+    </section>
+
+   
+
+    <!-- Contact Info Cards -->
+    <section class="contact-info-section">
+        <div class="container">
+            <h2 class="section-title">How to Reach Us</h2>
+            <p class="section-subtitle">Multiple ways to connect with our global team</p>
+            <div class="contact-info-grid">
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <h3>Call Us</h3>
+                    <p>Speak directly with our team<br><br>
+                       <a href="tel:+18001234567">+1 (800) 123-4567</a><br>
+                       Mon – Fri, 9 AM – 6 PM EST
+                    </p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Email Us</h3>
+                    <p>We respond within 1–2 business days<br><br>
+                     <div class="ctn-link"><a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a> </div>
+                    </p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Live Support</h3>
+                    <p>Chat with our support agents<br><br>
+                       Available 24/7 via our help center<br>
+                       <a href="#">Launch Chat</a>
+                    </p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Visit Us</h3>
+                    <p>Brookfield Place, 181 Bay Street, Suite 4200, Toronto, ON M5J 2T3, Canada<br><br>
+                       <a href="https://maps.google.com/?q=350+Fifth+Avenue+New+York+NY" target="_blank">Get Directions →</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Locations -->
+    <section class="offices-section">
+        <div class="container">
+            <h2 class="section-title">Our Global Offices</h2>
+            <p class="section-subtitle">Find the regional office closest to you</p>
+            <div class="offices-grid">
+
+                <div class="office-card">
+                    <h3>Global Headquarters</h3>
+                    <span class="office-badge">Primary Office</span>
+                    <ul class="office-contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>Brookfield Place, 181 Bay Street, Suite 4200, Toronto, ON M5J 2T3, Canada</span></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:+18001234567">+1 (800) 123-4567</a><br></li>
+                        <li><i class="fas fa-envelope"></i>                       <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a></li>
+                        <li><i class="fas fa-clock"></i><span>Mon – Fri: 9 AM – 6 PM EST</span></li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=350+Fifth+Avenue+New+York+NY" target="_blank" rel="noopener" class="office-directions-link">
+                        Get Directions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="office-card">
+                    <h3>Americas Regional Office</h3>
+                    <span class="office-badge"> North & South America</span>
+                    <ul class="office-contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>1221 Brickell Avenue, Suite 900, Miami, FL 33131, USA</span></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:+18001234567">+1 (800) 123-4567</a><br></li>
+                        <li><i class="fas fa-envelope"></i>                       <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a></li>
+                        <li><i class="fas fa-clock"></i><span> Mon – Fri: 9 AM – 6 PM EST</span></li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=1+Canada+Square+Canary+Wharf+London" target="_blank" rel="noopener" class="office-directions-link">
+                        Get Directions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="office-card">
+                    <h3>Asia-Pacific Office</h3>
+                    <span class="office-badge">APAC Region</span>
+                    <ul class="office-contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>8 Marina Boulevard, #05-01<br>Marina Bay Financial Centre<br>Singapore 018981</span></li>
+                        <li><i class="fas fa-phone"></i></li>
+                        <li><i class="fas fa-envelope"></i>                       <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a></li>
+                        <li><i class="fas fa-clock"></i><span>Mon – Fri: 9 AM – 6 PM SGT</span></li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=8+Marina+Boulevard+Singapore" target="_blank" rel="noopener" class="office-directions-link">
+                        Get Directions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Full-bleed Visual CTA -->
+    <section class="contact-visual-section">
+        <img src="picture/global network.jpg" alt="Team collaboration">
+        <div class="contact-visual-overlay">
+            <h2>We're Here For You</h2>
+            <p>Whether you're a customer, a potential partner, or a journalist — our team is ready to help.</p>
+            <a href="mailto:info@worldcrossmarket.com" class="cta-button">
+                <i class="fas fa-paper-plane" style="margin-right:8px;"></i>Email Us Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <div class="gallery-section">
+        <div class="gallery-img">
+            <img src="picture/top background.jpg" alt="Office interior">
+        </div>
+        <div class="gallery-img">
+            <img src="picture/supportive team.jpg" alt="Business meeting">
+        </div>
+        <div class="gallery-img">
+            <img src="picture/girl with laptop.jpg" alt="Customer service">
+        </div>
+    </div>
+
+    <!-- Support Channels -->
+    <section class="support-strip">
+        <div class="container">
+            <h2 class="section-title">Connect With Us</h2>
+            <p class="section-subtitle">Choose the channel that works best for you</p>
+            <div class="support-grid">
+                <div class="support-card">
+                    <div class="support-icon"><i class="fab fa-facebook"></i></div>
+                    <h3>Facebook</h3>
+                    <p>Message us on Facebook for quick answers and updates.</p>
+                    <a href="#" class="support-link">@WorldCrossMarket →</a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon"><i class="fab fa-instagram"></i></div>
+                    <h3>Instagram</h3>
+                    <p>Follow us for new arrivals, deals, and behind-the-scenes.</p>
+                    <a href="#" class="support-link">@WorldCrossMarket →</a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon"><i class="fab fa-twitter"></i></div>
+                    <h3>Twitter / X</h3>
+                    <p>Tweet us for fast responses during business hours.</p>
+                    <a href="#" class="support-link">@WCMarket →</a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon"><i class="fab fa-linkedin"></i></div>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with us for partnerships and career opportunities.</p>
+                    <a href="#" class="support-link">World Cross Market →</a>
+                </div>
+                <div class="support-card">
+                    <div class="support-icon"><i class="fab fa-whatsapp"></i></div>
+                    <h3>WhatsApp</h3>
+                    <p>Chat with our support team directly via WhatsApp.</p>
+                    <a href="https://wa.me/18001234567" class="support-link">Start Chat →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Quick answers to common questions</p>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>What are your support hours?</h4>
+                    <p>Our phone support operates Monday to Friday, 9 AM – 6 PM EST. Live chat is available 24/7 through our website.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How long does shipping take?</h4>
+                    <p>Standard worldwide shipping takes 7–14 business days. Express options are available at checkout for faster delivery.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do I track my order?</h4>
+                    <p>Once your order ships, you'll receive an email with a tracking number. You can also track orders in your account dashboard.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What is your return policy?</h4>
+                    <p>We offer a 30-day hassle-free return policy. Items must be in original condition. Contact us to initiate a return.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How do I become a partner?</h4>
+                    <p>Visit our Partnership page to learn about franchise opportunities and submit an application. Our team will respond within 5–7 days.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer bulk/wholesale pricing?</h4>
+                    <p>Yes! Email our wholesale team at <a href="mailto:wholesale@worldcrossmarket.com" style="color:var(--primary-color);">wholesale@worldcrossmarket.com</a> with your requirements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Map -->
+    <section class="map-section">
+        <div class="container">
+            <h2 class="section-title">Our Global Presence</h2>
+            <p class="section-subtitle">Operating in 50+ countries with 200+ partner branches</p>
+<div class="world-map">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2886.4!2d-79.3805!3d43.6481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34d68bf33a9b%3A0x15edd8c4de1c7581!2sBrookfield%20Place%2C%20181%20Bay%20St%2C%20Toronto%2C%20ON!5e0!3m2!1sen!2sca!4v1234567890"
+        width="100%"
+        height="450"
+        style="border:0; border-radius: 12px;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>World Cross Market</h3>
+                    <p>Your trusted global marketplace for technology, lifestyle products, and everyday essentials.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="partnership.html">Partnership</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info-footer">
+                        <li><i class="fas fa-envelope"></i>                       <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Global Headquarters</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 World Cross Market. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Mobile menu
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Search
+        document.getElementById('searchIcon').addEventListener('click', () => {
+            document.getElementById('searchBox').classList.toggle('active');
+        });
+
+        document.getElementById('searchClose').addEventListener('click', () => {
+            document.getElementById('searchBox').classList.remove('active');
+        });
+    </script>
+</body>
+</html>

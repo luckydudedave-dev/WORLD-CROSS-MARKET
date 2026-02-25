@@ -1,0 +1,533 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partnership - World Cross Market</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ── Partnership Contact Section ── */
+        .partnership-contact-section {
+            padding: 80px 0;
+            background: var(--dark-color);
+        }
+
+        .partnership-contact-section .section-title {
+            color: #ffffff;
+        }
+
+        .partnership-contact-section .section-subtitle {
+            color: #aaa;
+        }
+
+        .contact-offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .office-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: var(--border-radius);
+            padding: 40px 35px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .office-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .office-card:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(102, 126, 234, 0.6);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .office-card h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .office-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            background: rgba(240, 147, 251, 0.12);
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+        }
+
+        .office-contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .office-contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #ccc;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .office-contact-list li i {
+            color: var(--primary-color);
+            font-size: 16px;
+            margin-top: 3px;
+            flex-shrink: 0;
+            width: 18px;
+            text-align: center;
+        }
+
+        .office-contact-list a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+
+        .office-contact-list a:hover {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .office-directions-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            margin-top: 5px;
+        }
+
+        .office-directions-link i {
+            font-size: 13px;
+            transition: var(--transition);
+        }
+
+        .office-directions-link:hover {
+            color: var(--accent-color);
+        }
+
+        .office-directions-link:hover i {
+            transform: translateX(4px);
+        }
+
+        .office-note {
+            font-size: 13px;
+            color: #888;
+            font-style: italic;
+            margin-top: -8px;
+            margin-bottom: 14px;
+        }
+
+        .partnership-contact-cta {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .partnership-contact-cta p {
+            color: #aaa;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .partnership-contact-cta .cta-button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 14px 38px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .partnership-contact-cta .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            .contact-offices-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-globe"></i>
+                <span>World Cross Market</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="partnership.html" class="active">Partnership</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <i class="fas fa-search" id="searchIcon"></i>
+                <i class="fas fa-bars" id="menuToggle"></i>
+            </div>
+        </div>
+        <div class="search-box" id="searchBox">
+            <input type="text" placeholder="Search products...">
+            <i class="fas fa-times" id="searchClose"></i>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header partnership-header">
+        <div class="container">
+            <h1>Global Partnership Opportunities</h1>
+            <p>Join our worldwide network and bring World Cross Market to your country</p>
+        </div>
+    </section>
+
+    <!-- Partnership Intro -->
+    <section class="partnership-intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Why Partner With Us?</h2>
+                    <p>World Cross Market is expanding globally, and we're looking for ambitious entrepreneurs and business leaders to open franchise branches in countries around the world. As a partner, you'll benefit from our established brand, proven business model, and comprehensive support system.</p>
+                    <div class="intro-features">
+                        <div class="intro-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Established Brand Recognition</span>
+                        </div>
+                        <div class="intro-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Proven Business Model</span>
+                        </div>
+                        <div class="intro-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Comprehensive Training</span>
+                        </div>
+                        <div class="intro-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Marketing Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-image">
+                    <div class="globe-animation">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">Partnership Benefits</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>High ROI Potential</h3>
+                    <p>Our partners typically see return on investment within 18-24 months with our proven retail model.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Ongoing Support</h3>
+                    <p>Dedicated support team available 24/7 to help you succeed in your market.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-warehouse"></i></div>
+                    <h3>Supply Chain Access</h3>
+                    <p>Direct access to our global supply network with competitive wholesale pricing.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Training Programs</h3>
+                    <p>Comprehensive training for you and your staff on operations, sales, and management.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Marketing Materials</h3>
+                    <p>Ready-to-use marketing campaigns, digital assets, and promotional materials.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Technology Platform</h3>
+                    <p>Access to our proprietary POS system, inventory management, and e-commerce platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirements Section -->
+    <section class="requirements-section">
+        <div class="container">
+            <h2 class="section-title">Partnership Requirements</h2>
+            <div class="requirements-content">
+                <div class="requirement-item">
+                    <div class="requirement-number">1</div>
+                    <div class="requirement-text">
+                        <h3>Financial Capacity</h3>
+                        <p>Initial investment ranging from $150,000 to $500,000 depending on store size and location.</p>
+                    </div>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-number">2</div>
+                    <div class="requirement-text">
+                        <h3>Business Experience</h3>
+                        <p>Demonstrated experience in retail, business management, or entrepreneurship.</p>
+                    </div>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-number">3</div>
+                    <div class="requirement-text">
+                        <h3>Prime Location</h3>
+                        <p>Ability to secure a retail space in a high-traffic area (1,500 - 3,000 sq ft recommended).</p>
+                    </div>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-number">4</div>
+                    <div class="requirement-text">
+                        <h3>Local Knowledge</h3>
+                        <p>Understanding of your local market, culture, and consumer behavior.</p>
+                    </div>
+                </div>
+                <div class="requirement-item">
+                    <div class="requirement-number">5</div>
+                    <div class="requirement-text">
+                        <h3>Commitment</h3>
+                        <p>Full-time dedication to managing and growing your World Cross Market branch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Timeline -->
+    <section class="process-timeline">
+        <div class="container">
+            <h2 class="section-title">Partnership Process</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"><i class="fas fa-file-alt"></i></div>
+                    <div class="timeline-content">
+                        <h3>Step 1: Application</h3>
+                        <p>Submit your partnership application with details about your background and proposed location.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><i class="fas fa-comments"></i></div>
+                    <div class="timeline-content">
+                        <h3>Step 2: Initial Review</h3>
+                        <p>Our team reviews your application and contacts you within 5-7 business days.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><i class="fas fa-video"></i></div>
+                    <div class="timeline-content">
+                        <h3>Step 3: Interview</h3>
+                        <p>Virtual or in-person meeting to discuss your vision and answer your questions.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><i class="fas fa-file-contract"></i></div>
+                    <div class="timeline-content">
+                        <h3>Step 4: Agreement</h3>
+                        <p>Review and sign franchise agreement, complete financial arrangements.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="timeline-content">
+                        <h3>Step 5: Training</h3>
+                        <p>Complete our comprehensive 4-week training program at headquarters.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><i class="fas fa-store"></i></div>
+                    <div class="timeline-content">
+                        <h3>Step 6: Launch</h3>
+                        <p>Grand opening of your World Cross Market branch with full support from our team.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
+         PARTNERSHIP CONTACT INFORMATION SECTION
+         ═══════════════════════════════════════════════ -->
+    <section class="partnership-contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact Our Partnership Team</h2>
+            <p class="section-subtitle">Reach out to our regional offices — we're ready to help you get started</p>
+
+            <div class="contact-offices-grid">
+
+                <!-- Global Headquarters -->
+                <div class="office-card">
+                    <h3>Global Headquarters</h3>
+                    <span class="office-badge">Primary Office</span>
+                    <ul class="office-contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Brookfield Place, 181 Bay Street, Suite 4200, Toronto, ON M5J 2T3, Canada</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+18001234567">+1 (416) 123-4567</a>
+                        </li>
+                        <li>
+                           
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a>
+                        </li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=350+Fifth+Avenue+New+York+NY" target="_blank" rel="noopener" class="office-directions-link">
+                        Get Directions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- EMEA Regional Office -->
+                <div class="office-card">
+                    <h3>Americas Regional Office</h3>
+                    <span class="office-badge">North & South America</span>
+                    <ul class="office-contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>1221 Brickell Avenue, Suite 900, Miami, FL 33131, USA</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+442071234567">+1 (305) 123-4567</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                        <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a>
+                        </li>
+                    </ul>
+                    <p class="office-note">* By appointment only</p>
+                    <a href="https://maps.google.com/?q=1+Canada+Square+Canary+Wharf+London" target="_blank" rel="noopener" class="office-directions-link">
+                        Get Directions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Asia-Pacific Office -->
+                <div class="office-card">
+                    <h3>Asia-Pacific Office</h3>
+                    <span class="office-badge">APAC Region</span>
+                    <ul class="office-contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>8 Marina Boulevard, #05-01<br>Marina Bay Financial Centre<br>Singapore 018981</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+6561234567">+65 6123 4567</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                           <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a>
+                        </li>
+                    </ul>
+                    <a href="https://maps.google.com/?q=8+Marina+Boulevard+Singapore" target="_blank" rel="noopener" class="office-directions-link">
+                        Get Directions <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- CTA nudge -->
+            <div class="partnership-contact-cta">
+                <p>Prefer to reach us directly? Our partnership team responds within 1–2 business days.</p>
+                <a href="mailto:partnerships@worldcrossmarket.com" class="cta-button">
+                    <i class="fas fa-paper-plane" style="margin-right: 10px;"></i>Email Us Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>World Cross Market</h3>
+                    <p>Your trusted global marketplace for technology, lifestyle products, and everyday essentials.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="partnership.html">Partnership</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+               
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i>                       <a href="mailto:ceoworldcrossmarket@outlook.com?subject=Partnership Inquiry&body=Hello World Cross Market Team,%0D%0A%0D%0AI am interested in discussing a partnership opportunity.%0D%0A%0D%0AThank you.">
+  ceoworldcrossmarket@outlook.com
+</a></li>
+                        <li><i class="fas fa-phone"></i><a href="tel:+18001234567">+1 (800) 123-4567</a><br></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Global Headquarters</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 World Cross Market. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
